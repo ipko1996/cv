@@ -46,6 +46,8 @@ describe("GET / content negotiation", () => {
     expect(body).not.toContain("<h"); // no HTML markup
     expect(body).not.toContain("# "); // no markdown headers
     expect(body).not.toContain(TOAST_TEXT); // no surveillance gag for bots
+    expect(body).toContain("/llms.txt"); // bots get a pointer to the AI entrypoint
+    expect(body).toContain("/mcp"); // and to the MCP server
   });
 
   it("serves search crawlers clean, SEO-rich HTML with no injection", async () => {

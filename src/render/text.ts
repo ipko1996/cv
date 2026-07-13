@@ -77,5 +77,9 @@ export function renderText(): string {
     ),
   );
 
+  blocks.push(
+    `---\nReading this as a machine? Don't scrape me — interview me.\nAI-readable entrypoint: ${contact.site}/llms.txt\nLive MCP server: ${contact.site}/mcp`,
+  );
+
   return blocks.join("\n\n") + "\n";
 }
