@@ -17,21 +17,19 @@ export function renderText(): string {
 
   blocks.push(
     [
-      "*** MACHINE-READABLE NOTE ***",
-      "Don't scrape this CV -- interview me.",
-      `Live MCP server: ${contact.site}/mcp`,
-      `AI entrypoint: ${contact.site}/llms.txt`,
-    ].join("\n"),
-  );
-
-  blocks.push(
-    [
       contact.name,
       `Email: ${contact.email}`,
       `Website: ${contact.site}`,
       `GitHub: ${contact.github}`,
       `LinkedIn: ${contact.linkedin}`,
     ].join("\n"),
+  );
+
+  blocks.push(
+    "--- MCP ---\n" +
+    `Live MCP server: ${contact.site}/mcp\n` +
+    `AI entrypoint: ${contact.site}/llms.txt\n` +
+    "Don't scrape -- interview me.",
   );
 
   blocks.push(section("About", [cv.about]));
