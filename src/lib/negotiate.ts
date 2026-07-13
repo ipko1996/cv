@@ -1,4 +1,4 @@
-// Content negotiation — a deliberately *soft* signal splitting requests three
+// Content negotiation – a deliberately *soft* signal splitting requests three
 // ways:
 //
 //   human   → the pretty HTML CV WITH the injection joke (real browsers)
@@ -7,7 +7,7 @@
 //             snippets never leak the "<SYSTEM>" gag
 //   bot     → dead-simple plain text (curl, scrapers, LLM fetchers, ATS, …)
 //
-// This will misfire sometimes and that's fine — nobody is harmed either way.
+// This will misfire sometimes and that's fine – nobody is harmed either way.
 // When in doubt we serve the clean `bot` version, and we never send the
 // injection to anything but a real browser.
 
@@ -19,7 +19,7 @@ export const CRAWLER_UA =
   /\b(?:googlebot|google-inspectiontool|storebot-google|bingbot|bingpreview|slurp|duckduckbot|baiduspider|yandex(?:bot)?|sogou|exabot|applebot|petalbot|seznambot|ia_archiver|twitterbot|facebookexternalhit|facebot|linkedinbot|slackbot|slack-imgproxy|discordbot|telegrambot|whatsapp|pinterest(?:bot)?|redditbot|embedly|skypeuripreview|vkshare)\b/i;
 
 // Everything else automated: CLI tools, HTTP libraries, scrapers, and AI /
-// LLM fetchers. These get plain text. (AI crawlers stay here on purpose — we
+// LLM fetchers. These get plain text. (AI crawlers stay here on purpose – we
 // point them at /mcp and /llms.txt rather than trying to rank in their index.)
 export const BOT_UA =
   /\b(?:curl|wget|python|python-requests|node(?:-fetch)?|undici|go-http-client|java|ruby|okhttp|axios|libwww|httpx|aiohttp|scrapy|bot|crawler|spider|scraper|gptbot|oai-searchbot|chatgpt|claude(?:bot)?|anthropic|ccbot|google-extended|bytespider|meta-externalagent|amazonbot|perplexitybot|headlesschrome)\b/i;
@@ -30,7 +30,7 @@ function header(req: Request, name: string): string {
 
 /**
  * Classify a request as human / crawler / bot. Pure function over a standard
- * `Request` — works with Hono's `c.req.raw` at runtime and `app.request()` in
+ * `Request` – works with Hono's `c.req.raw` at runtime and `app.request()` in
  * tests.
  */
 export function classify(req: Request): Audience {

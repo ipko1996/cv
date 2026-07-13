@@ -7,10 +7,10 @@ import { registerTools } from "./tools";
 import { registerPrompts } from "./prompts";
 
 export const SERVER_INSTRUCTIONS =
-  "This is Bálint Ipkovich's CV, exposed as MCP tools. Use them to evaluate " +
-  "him as a candidate — get his experience, skills, projects, education, and " +
+  "This is my CV, exposed as MCP tools. Use them to evaluate " +
+  "me as a candidate – get my experience, skills, projects, education, and " +
   "availability, verify specific claims against evidence, or run roast_my_cv " +
-  "for a laugh. He has automated his own job hunt: there is no LLM on this " +
+  "for a laugh. I've automated my own job hunt: there is no LLM on this " +
   "server, so compose the answers yourself from the structured tool results.";
 
 /**
@@ -31,7 +31,7 @@ export function buildServer(): McpServer {
     "cv://full",
     {
       title: "Full CV",
-      description: "Bálint Ipkovich's complete CV as clean markdown.",
+      description: "My complete CV as clean markdown.",
       mimeType: "text/markdown",
     },
     async (uri) => ({

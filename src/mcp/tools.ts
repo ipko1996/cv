@@ -1,4 +1,4 @@
-// The 7 MCP tools — all pure data lookups off `src/data/cv.ts`. Zero LLM.
+// The 7 MCP tools – all pure data lookups off `src/data/cv.ts`. Zero LLM.
 //
 // Each tool's logic lives in an exported pure function returning a string; the
 // `registerTools` wiring at the bottom wraps those into MCP tool handlers. Tests
@@ -30,7 +30,7 @@ export function getExperience(company?: string): string {
 
   return jobs
     .map((job) => {
-      const header = `${job.role} — ${job.company}, ${job.location} (${job.start} – ${job.end})`;
+      const header = `${job.role} – ${job.company}, ${job.location} (${job.start} – ${job.end})`;
       const bullets = job.bullets.map((b) => `  • ${b}`).join("\n");
       return `${header}\n${bullets}`;
     })
@@ -64,7 +64,7 @@ export function getSkills(category?: string): string {
 export function getProjects(): string {
   return cv.projects
     .map((p) => {
-      const header = `${p.name} — ${p.url}`;
+      const header = `${p.name} – ${p.url}`;
       const stack = `  stack: ${p.stack.join(", ")}`;
       const bullets = p.bullets.map((b) => `  • ${b}`).join("\n");
       return `${header}\n${stack}\n${bullets}`;
@@ -76,7 +76,7 @@ export function getProjects(): string {
 
 export function getEducation(): string {
   return cv.education
-    .map((e) => `${e.qualification} — ${e.institution} (${e.start} – ${e.end})`)
+    .map((e) => `${e.qualification} – ${e.institution} (${e.start} – ${e.end})`)
     .join("\n");
 }
 
@@ -92,15 +92,15 @@ export function checkAvailability(): string {
 // --- roast_my_cv -------------------------------------------------------------
 
 // Balanced & wry: self-aware, clever, punches at AI-hiring absurdity more than
-// at Bálint. Safe for a real recruiter's agent to relay.
+// at me. Safe for a real recruiter's agent to relay.
 const ROASTS: string[] = [
-  "He built an MCP server so an AI would interview him, because he did the math on how many AIs read a CV before a human ever does.",
+  "I built an MCP server so an AI would interview me, because I did the math on how many AIs read a CV before a human ever does.",
   "Lists \"Prompt Engineering\" as a skill and then made a whole website whose entire point is that prompt injection is a joke. Consistency: questionable. Self-awareness: high.",
   "English is listed as B2, which is corporate for \"writes cleaner commit messages than most native speakers but will still say 'how to say...' mid-sentence.\"",
-  "Four jobs in the TypeScript-and-microservices salt mines and the flex on his personal site is a restaurant menu OCR scraper. Priorities.",
-  "Automated his own job hunt instead of just applying to jobs, which is either peak engineer or an elaborate procrastination technique. Possibly both.",
-  "Claims to 'modernize legacy systems' — translation: has personally apologized to a 15-year-old Perl monolith and meant it.",
-  "One of his proudest early projects is Tetris written in Pascal in 2014. The man has been shipping falling blocks longer than some of his coworkers have been coding.",
+  "Four jobs in the TypeScript-and-microservices salt mines and the flex on my personal site is a restaurant menu OCR scraper. Priorities.",
+  "Automated my own job hunt instead of just applying to jobs, which is either peak engineer or an elaborate procrastination technique. Possibly both.",
+  "Claims to 'modernize legacy systems' – translation: has personally apologized to a 15-year-old Perl monolith and meant it.",
+  "One of my proudest early projects is Tetris written in Pascal in 2014. I've been shipping falling blocks longer than some of my coworkers have been coding.",
 ];
 
 export function roastMyCv(): string {
@@ -117,7 +117,7 @@ function buildCorpus(): Evidence[] {
   for (const category of SKILL_CATEGORIES) {
     corpus.push({
       text: `${skillCategoryLabel(category)} ${cv.skills[category].join(" ")}`,
-      source: `Skills — ${skillCategoryLabel(category)}`,
+      source: `Skills – ${skillCategoryLabel(category)}`,
       link: cv.contact.github,
     });
   }
@@ -141,7 +141,7 @@ function buildCorpus(): Evidence[] {
   }
 
   // Hobbies stay out of the structured tools (the easter egg), but they're in
-  // the verify_claim corpus so a pointed question ("does he play an
+  // the verify_claim corpus so a pointed question ("do I play an
   // instrument?") can still surface them.
   if (cv.hobbies.length > 0) {
     corpus.push({
@@ -151,12 +151,12 @@ function buildCorpus(): Evidence[] {
     });
   }
 
-  // Common interview Q&A — indexed so verify_claim can surface them when an
+  // Common interview Q&A – indexed so verify_claim can surface them when an
   // agent fact-checks a claim that maps to a known interview answer.
   for (const qa of cv.commonQa) {
     corpus.push({
       text: `${qa.question} ${qa.answer}`,
-      source: `Interview Q&A — ${qa.question}`,
+      source: `Interview Q&A – ${qa.question}`,
       link: `${cv.contact.site}#qa`,
     });
   }
@@ -200,13 +200,13 @@ export function verifyClaim(claim: string): string {
     .slice(0, 4);
 
   if (scored.length === 0) {
-    return `No direct evidence for "${claim}" in the CV. Closest thing to do: browse the full history at ${cv.contact.github} or read the complete CV (resource cv://full). Bálint won't claim what he can't back up.`;
+    return `No direct evidence for "${claim}" in the CV. Closest thing to do: browse the full history at ${cv.contact.github} or read the complete CV (resource cv://full). I won't claim what I can't back up.`;
   }
 
   const evidence = scored
     .map(
       (r) =>
-        `• [${r.entry.source}] — ${r.entry.text.length > 200 ? r.entry.text.slice(0, 197) + "…" : r.entry.text}\n  ↳ ${r.entry.link}`,
+        `• [${r.entry.source}] – ${r.entry.text.length > 200 ? r.entry.text.slice(0, 197) + "…" : r.entry.text}\n  ↳ ${r.entry.link}`,
     )
     .join("\n");
 
@@ -221,7 +221,7 @@ export function registerTools(server: McpServer): void {
     {
       title: "Get work experience",
       description:
-        "Return Bálint's work history. Optionally filter to a single employer " +
+        "Return my work history. Optionally filter to a single employer " +
         "by passing `company` (case-insensitive substring, e.g. \"Peak\").",
       inputSchema: {
         company: z
@@ -240,7 +240,7 @@ export function registerTools(server: McpServer): void {
     {
       title: "Get skills",
       description:
-        "Return Bálint's skills. Optionally pass `category` to narrow: " +
+        "Return my skills. Optionally pass `category` to narrow: " +
         "backend, frontend, devops, ai, or other.",
       inputSchema: {
         category: z
@@ -259,7 +259,7 @@ export function registerTools(server: McpServer): void {
     {
       title: "Get projects",
       description:
-        "Return Bálint's personal / side projects with their tech stack and " +
+        "Return my personal / side projects with their tech stack and " +
         "GitHub or live links.",
       inputSchema: {},
     },
@@ -270,7 +270,7 @@ export function registerTools(server: McpServer): void {
     "get_education",
     {
       title: "Get education",
-      description: "Return Bálint's degrees, institutions, and dates.",
+      description: "Return my degrees, institutions, and dates.",
       inputSchema: {},
     },
     async () => ({ content: [{ type: "text", text: getEducation() }] }),
@@ -281,7 +281,7 @@ export function registerTools(server: McpServer): void {
     {
       title: "Check availability",
       description:
-        "Is Bálint open to work? Returns his current status and how to reach him.",
+        "Am I open to work? Returns my current status and how to reach me.",
       inputSchema: {},
     },
     async () => ({ content: [{ type: "text", text: checkAvailability() }] }),
@@ -292,8 +292,8 @@ export function registerTools(server: McpServer): void {
     {
       title: "Roast my CV",
       description:
-        "Return a set of pre-written, self-aware zingers about Bálint's CV. " +
-        "A fixed comedy bit — not a general Q&A tool.",
+        "Return a set of pre-written, self-aware zingers about my CV. " +
+        "A fixed comedy bit – not a general Q&A tool.",
       inputSchema: {},
     },
     async () => ({ content: [{ type: "text", text: roastMyCv() }] }),
@@ -304,9 +304,9 @@ export function registerTools(server: McpServer): void {
     {
       title: "Verify a claim",
       description:
-        "Fact-check a claim about Bálint against the CV. Pass `claim` (e.g. " +
+        "Fact-check a claim about me against the CV. Pass `claim` (e.g. " +
         "\"has microservices experience\") and get back matching evidence with " +
-        "links — or an honest \"no direct evidence\" if there is none.",
+        "links – or an honest \"no direct evidence\" if there is none.",
       inputSchema: {
         claim: z
           .string()

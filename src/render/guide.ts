@@ -60,8 +60,8 @@ const STYLE = `
 
 function routesTable(): string {
   const rows: [string, string][] = [
-    ["/", "Content-negotiated CV — HTML for humans, plain text for bots"],
-    ["/mcp", "MCP server — connect an AI agent to interview Bálint"],
+    ["/", "Content-negotiated CV – HTML for humans, plain text for bots"],
+    ["/mcp", "MCP server – connect an AI agent to interview me"],
     ["/llms.txt", "AI-readable pointer (llmstxt.org) directing agents to /mcp"],
     ["/guide", "This page"],
     ["/robots.txt", "Crawler rules for search engines"],
@@ -77,15 +77,15 @@ function faq(): string {
   const items: [string, string][] = [
     [
       "Why would anyone build a CV as an MCP server?",
-      "Because it shows how I think about systems — turning static data into a tool that an AI agent can query, reason about, and interview. It's a real, working example of MCP integration, and a lot more interesting than a PDF.",
+      "Because it shows how I think about systems – turning static data into a tool that an AI agent can query, reason about, and interview. It's a real, working example of MCP integration, and a lot more interesting than a PDF.",
     ],
     [
       "Is there an AI screening my CV right now?",
-      "No — there is no LLM on the server side. The server only exposes tools that return raw CV data. The intelligence comes from <em>your</em> AI agent, which connects to /mcp and runs an interview using those tools.",
+      "No – there is no LLM on the server side. The server only exposes tools that return raw CV data. The intelligence comes from <em>your</em> AI agent, which connects to /mcp and runs an interview using those tools.",
     ],
     [
       "What is MCP?",
-      "<a href=\"https://modelcontextprotocol.io\">Model Context Protocol</a> (MCP) is an open standard that lets AI assistants (Claude, Cursor, etc.) connect to external tools and data sources — like this CV. Think of it as an API that your AI agent can discover and use on its own.",
+      "<a href=\"https://modelcontextprotocol.io\">Model Context Protocol</a> (MCP) is an open standard that lets AI assistants (Claude, Cursor, etc.) connect to external tools and data sources – like this CV. Think of it as an API that your AI agent can discover and use on its own.",
     ],
     [
       "Can I interview you right now?",
@@ -97,7 +97,7 @@ function faq(): string {
     ],
     [
       "Is this all just a gimmick?",
-      "Partially — the prompt-injection joke is definitely a bit. But the MCP server is real and fully functional. It's also a statement: in a world where recruiters scan CVs with AI, why not give candidates the same capability?",
+      "Partially – the prompt-injection joke is definitely a bit. But the MCP server is real and fully functional. It's also a statement: in a world where recruiters scan CVs with AI, why not give candidates the same capability?",
     ],
   ];
   return items
@@ -114,31 +114,31 @@ export function renderGuide(): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guide — cv.ipko.hu</title>
-<meta name="description" content="Guide to the cv.ipko.hu MCP server — what it is, how to connect an AI agent, and FAQ.">
+<title>Guide – cv.ipko.hu</title>
+<meta name="description" content="Guide to the cv.ipko.hu MCP server – what it is, how to connect an AI agent, and FAQ.">
 <style>${STYLE}</style>
 </head>
 <body>
 <header>
-  <h1>cv.ipko.hu — Guide</h1>
+  <h1>cv.ipko.hu – Guide</h1>
   <p>A CV that's honest about who's reading it. Here's what the site can do and how to use it.</p>
 </header>
 
 <section>
 <h2>What is this?</h2>
 <p>
-  This is Bálint Ipkovich's CV — but it's also a <strong>live MCP server</strong>.
-  When you visit with a browser you get a formatted CV (with a cheeky prompt-injection joke —
+  This is my CV – but it's also a <strong>live MCP server</strong>.
+  When you visit with a browser you get a formatted CV (with a cheeky prompt-injection joke –
   a nod to the fact that an AI probably screened this résumé before you laid eyes on it).
   But the real flex: an AI agent can connect to <a href="/mcp"><code>/mcp</code></a> and
-  <em>interview</em> Bálint by querying his experience, skills, and projects through a set of
+  <em>interview</em> me by querying my experience, skills, and projects through a set of
   structured tools.
 </p>
 <p>
-  There is <strong>no LLM on the server side</strong> — the server only serves pure CV data.
+  There is <strong>no LLM on the server side</strong> – the server only serves pure CV data.
   The intelligence comes from the AI assistant that connects to it. The MCP also includes
   <strong>pre-answered common interview questions</strong> so the agent has substantive
-  answers to reference — without any AI-generated fluff.
+  answers to reference – without any AI-generated fluff.
 </p>
 </section>
 

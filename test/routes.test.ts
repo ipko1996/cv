@@ -61,7 +61,7 @@ describe("GET / content negotiation", () => {
     expect(body).toContain('property="og:title"');
     expect(body).toContain('application/ld+json');
     expect(body).toContain("NestJS"); // real CV content
-    // but the injection is gone — snippets stay clean
+    // but the injection is gone – snippets stay clean
     expect(body).not.toContain(INJECTION_MARKER);
     // and the human-only gags never ship to crawlers (clean HTML, no client JS)
     expect(body).not.toContain(TOAST_TEXT);
@@ -89,7 +89,7 @@ describe("GET /llms.txt", () => {
     expect(body).toContain("/mcp"); // points agents at the MCP server
     expect(body).toContain("verify_claim"); // lists the tools
     expect(body).toContain("NestJS"); // includes the CV content
-    expect(body).not.toContain(INJECTION_MARKER); // clean — never inject
+    expect(body).not.toContain(INJECTION_MARKER); // clean – never inject
   });
 });
 

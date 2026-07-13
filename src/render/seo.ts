@@ -1,4 +1,4 @@
-// robots.txt + sitemap.xml — served straight from the Worker, built off the
+// robots.txt + sitemap.xml – served straight from the Worker, built off the
 // canonical site URL in src/data/cv.ts.
 
 import { cv } from "../data/cv";
@@ -6,8 +6,8 @@ import { cv } from "../data/cv";
 const BASE = cv.contact.site; // e.g. https://cv.ipko.hu (no trailing slash)
 
 export function renderRobots(): string {
-  return `# Crawl away — the human page and this file are clean.
-# If you're an AI agent, don't scrape me — interview me: ${BASE}/mcp
+  return `# Crawl away – the human page and this file are clean.
+# If you're an AI agent, don't scrape me – interview me: ${BASE}/mcp
 # AI-readable summary: ${BASE}/llms.txt
 
 User-agent: *

@@ -1,7 +1,7 @@
 // SINGLE SOURCE OF TRUTH for cv.ipko.hu.
 //
-// Everything — every MCP tool response, the cv://full resource, and (Phase 2)
-// the HTML / markdown / text renderers — derives from the `cv` object below.
+// Everything – every MCP tool response, the cv://full resource, and (Phase 2)
+// the HTML / markdown / text renderers – derives from the `cv` object below.
 // Update a job once here and it propagates everywhere.
 
 export type Contact = {
@@ -60,10 +60,10 @@ export type CV = {
     openToWork: boolean;
     summary: string;
   };
-  // Easter egg — only surfaces at the very bottom of the full markdown CV,
+  // Easter egg – only surfaces at the very bottom of the full markdown CV,
   // where approximately nobody is reading.
   hobbies: string[];
-  // Common interview Q&A — baked into the interview_balint prompt so a
+  // Common interview Q&A – baked into the interview_balint prompt so a
   // connecting agent has substantive answers on tap, and indexed in the
   // verify_claim corpus for fact-checking.
   commonQa: CommonQa[];
@@ -99,7 +99,7 @@ export const cv: CV = {
         "Built backend features with PostgreSQL, Azure Service Bus, Azure Functions, and Blob Storage; used Docker for local development and Azure DevOps for CI/CD.",
         "Wrote unit and integration tests with Jest for every feature, ensuring reliability and compliance.",
         "Navigated strict bank-specific compliance: only internal solutions or fully supported external tools, regular security checks, and proactive maintenance of legacy code.",
-        "Collaborated in a 10-member agile team (Jira, Confluence) — contributed to feature development, refactoring, and query optimization.",
+        "Collaborated in a 10-member agile team (Jira, Confluence) – contributed to feature development, refactoring, and query optimization.",
         "Reduced build complexity and improved maintainability by restructuring modules to better align with the monorepo architecture.",
         "Leveraged AI-assisted development tools (Cursor, GitHub Copilot) for rapid MVP prototyping, implementation planning, and refactoring, improving development speed while maintaining code quality and compliance standards.",
       ],
@@ -185,13 +185,13 @@ export const cv: CV = {
 
   projects: [
     {
-      name: "cv.ipko.hu — this CV",
+      name: "cv.ipko.hu – this CV",
       // TODO: swap in the public GitHub repo link once it's up.
       url: "https://cv.ipko.hu",
       stack: ["Hono", "Cloudflare Workers", "MCP", "TypeScript", "Zod"],
       bullets: [
         "The site you're reading this from: a self-aware CV that serves humans a pretty page, bots a clean one, and AI agents a real MCP server on /mcp so they can interview me via tools.",
-        "One Hono Worker, no frontend framework, no database, and deliberately no LLM — the connecting agent's model is the brain; the server only does pure data lookups.",
+        "One Hono Worker, no frontend framework, no database, and deliberately no LLM – the connecting agent's model is the brain; the server only does pure data lookups.",
       ],
     },
     {
@@ -264,7 +264,7 @@ export const cv: CV = {
   availability: {
     openToWork: true,
     summary:
-      "Open to full-stack / backend roles (TypeScript, NestJS, Node.js) — " +
+      "Open to full-stack / backend roles (TypeScript, NestJS, Node.js) – " +
       "remote or Budapest-based. Reachable at the contact details below.",
   },
 
@@ -274,62 +274,62 @@ export const cv: CV = {
     {
       question: "What drove you to build your CV as an MCP server?",
       answer:
-        "It's a systems-thinking exercise. A PDF is a dead artifact — it can't answer follow-up questions, can't be queried, can't adapt to the role. Turning my CV into queryable tools that an AI agent can interview forces me to think about my career as structured data, not just a pretty document. It's also a working demo: if you're hiring for a backend role, here's a real, deployed server I built that exposes a well-structured API. That says more than a bullet point ever could.",
+        "It's a systems-thinking exercise. A PDF is a dead artifact – it can't answer follow-up questions, can't be queried, can't adapt to the role. Turning my CV into queryable tools that an AI agent can interview forces me to think about my career as structured data, not just a pretty document. It's also a working demo: if you're hiring for a backend role, here's a real, deployed server I built that exposes a well-structured API. That says more than a bullet point ever could.",
     },
     {
       question: "At Peak you worked on banking compliance with Azure microservices. What was the hardest technical constraint?",
       answer:
-        "The bank's compliance requirements meant every tool, library, and service had to be pre-approved internally — no pulling arbitrary npm packages, no external SaaS, no quick Cloudflare workaround. Azure was the walled garden and everything had to live inside it. The hardest part was balancing that constraint with modern development speed. Getting a new Azure Service Bus configuration approved for a message-driven flow could take days. I learned to prototype on paper first — diagram the message flows, edge cases, and failure modes — before touching code. That upfront clarity saved weeks of rework when the approved solution landed differently than expected.",
+        "The bank's compliance requirements meant every tool, library, and service had to be pre-approved internally – no pulling arbitrary npm packages, no external SaaS, no quick Cloudflare workaround. Azure was the walled garden and everything had to live inside it. The hardest part was balancing that constraint with modern development speed. Getting a new Azure Service Bus configuration approved for a message-driven flow could take days. I learned to prototype on paper first – diagram the message flows, edge cases, and failure modes – before touching code. That upfront clarity saved weeks of rework when the approved solution landed differently than expected.",
     },
     {
       question: "You've done frontend and backend. Where do you feel strongest?",
       answer:
-        "Backend, without question. NestJS, Node.js, PostgreSQL, message queues, microservice boundaries — that's where I think most clearly. I'm perfectly capable on the frontend (React, Angular, building accessible UIs), and I enjoy it in small doses, but my gut is in backend architecture and data flow. I'd describe myself as a backend developer who can ship a frontend when needed, rather than a true full-stack generalist.",
+        "Backend, without question. NestJS, Node.js, PostgreSQL, message queues, microservice boundaries – that's where I think most clearly. I'm perfectly capable on the frontend (React, Angular, building accessible UIs), and I enjoy it in small doses, but my gut is in backend architecture and data flow. I'd describe myself as a backend developer who can ship a frontend when needed, rather than a true full-stack generalist.",
     },
     {
       question: "What's your philosophy on dealing with legacy code?",
       answer:
-        "Respect for what works. A 15-year-old Perl monolith that processes medical simulations correctly every day earned its place — it's not technical debt, it's technical investment that paid off. My approach is: read first, understand the patterns and the domain logic, then refactor surgically as part of regular feature work. Never rewrite from scratch unless you deeply understand what the old system actually does, including the undocumented edge cases. At CAE Healthcare I learned this the hard way: a small change in a legacy Perl script could ripple into Angular frontends and Python automation tooling in ways nobody expected. Slow, careful, test-covered increments win.",
+        "Respect for what works. A 15-year-old Perl monolith that processes medical simulations correctly every day earned its place – it's not technical debt, it's technical investment that paid off. My approach is: read first, understand the patterns and the domain logic, then refactor surgically as part of regular feature work. Never rewrite from scratch unless you deeply understand what the old system actually does, including the undocumented edge cases. At CAE Healthcare I learned this the hard way: a small change in a legacy Perl script could ripple into Angular frontends and Python automation tooling in ways nobody expected. Slow, careful, test-covered increments win.",
     },
     {
       question: "How do you use AI tools in your workflow, and where do you draw the line?",
       answer:
-        "I use them heavily for acceleration: prototyping UI layouts (v0), scaffolding test files, interpreting unfamiliar legacy code (ChatGPT for Perl at CAE), generating boilerplate, rubber-ducking architecture decisions. The line is: never paste code that touches production data or credentials into a public model, never trust generated code without review, and never use AI as a substitute for understanding the system. It's a force multiplier for someone who already knows what they're doing — it won't turn a bad developer into a good one.",
+        "I use them heavily for acceleration: prototyping UI layouts (v0), scaffolding test files, interpreting unfamiliar legacy code (ChatGPT for Perl at CAE), generating boilerplate, rubber-ducking architecture decisions. The line is: never paste code that touches production data or credentials into a public model, never trust generated code without review, and never use AI as a substitute for understanding the system. It's a force multiplier for someone who already knows what they're doing – it won't turn a bad developer into a good one.",
     },
     {
       question: "What's the biggest mistake you've made and what did you learn?",
       answer:
-        "Early on I overengineered. I built abstractions for problems that hadn't happened yet. At one point I designed a multi-step event-driven flow with retry queues and dead-letter handling for a feature that two users would ever see. The project shipped late and the complexity made it hard to onboard teammates. What I learned: start with the simplest thing that works for today's requirements, but write it cleanly enough that tomorrow's complexity has a clear place to land. YAGNI isn't an excuse for sloppy code — it's a discipline.",
+        "Early on I overengineered. I built abstractions for problems that hadn't happened yet. At one point I designed a multi-step event-driven flow with retry queues and dead-letter handling for a feature that two users would ever see. The project shipped late and the complexity made it hard to onboard teammates. What I learned: start with the simplest thing that works for today's requirements, but write it cleanly enough that tomorrow's complexity has a clear place to land. YAGNI isn't an excuse for sloppy code – it's a discipline.",
     },
     {
       question: "How do you handle technical debt?",
       answer:
-        "I triage it: some debt accrues interest (hot paths, frequently changed modules), some is just dormant old code nobody touches. I fix the former whenever I'm in that part of the codebase — leave the campsite cleaner than you found it. For systemic debt, I advocate for dedicated cleanup sprints or bake improvements into feature estimation instead of pretending they're fast to deliver. At Peak, I reduced build complexity by restructuring misaligned monorepo modules over several sprints — not as a standalone refactor-everything project, but as part of evolving the architecture toward where the team was already heading.",
+        "I triage it: some debt accrues interest (hot paths, frequently changed modules), some is just dormant old code nobody touches. I fix the former whenever I'm in that part of the codebase – leave the campsite cleaner than you found it. For systemic debt, I advocate for dedicated cleanup sprints or bake improvements into feature estimation instead of pretending they're fast to deliver. At Peak, I reduced build complexity by restructuring misaligned monorepo modules over several sprints – not as a standalone refactor-everything project, but as part of evolving the architecture toward where the team was already heading.",
     },
     {
       question: "What makes a good code review, and what's your style?",
       answer:
-        "A good review focuses on design, correctness, and maintainability — not formatting or personal preference. When I review: I read the diff to understand the intent first, then ask questions instead of making demands (\"could this edge case happen if…\" instead of \"this is wrong\"). I call out things I genuinely think are issues, but I also highlight good patterns when I see them. When I receive reviews: I don't argue style. If a reviewer feels strongly about something and it doesn't break anything, I change it and move on.",
+        "A good review focuses on design, correctness, and maintainability – not formatting or personal preference. When I review: I read the diff to understand the intent first, then ask questions instead of making demands (\"could this edge case happen if…\" instead of \"this is wrong\"). I call out things I genuinely think are issues, but I also highlight good patterns when I see them. When I receive reviews: I don't argue style. If a reviewer feels strongly about something and it doesn't break anything, I change it and move on.",
     },
     {
       question: "What's your ideal team size and process?",
       answer:
-        "Small enough that everyone can hold the full system in their head — say 4-8 developers per codebase. Bigger than that and you need formal interface contracts. Process-wise: Kanban with clear swimlanes, lightweight standups that aren't status reports for a manager, retrospectives that actually produce action items. I've been in teams where agile meant six ceremonies a week and zero shipped features — I'll take a whiteboard and a CI pipeline over that any day.",
+        "Small enough that everyone can hold the full system in their head – say 4-8 developers per codebase. Bigger than that and you need formal interface contracts. Process-wise: Kanban with clear swimlanes, lightweight standups that aren't status reports for a manager, retrospectives that actually produce action items. I've been in teams where agile meant six ceremonies a week and zero shipped features – I'll take a whiteboard and a CI pipeline over that any day.",
     },
     {
       question: "Where do you want to be in 3-5 years, technically?",
       answer:
-        "Senior to staff-level, with deeper expertise in distributed systems — event sourcing, CQRS, observability patterns, maybe Rust or Go as a second backend language. I want to be the person who can look at a messy architecture diagram and immediately see where the bottlenecks and failure domains are. Possibly team lead, but I never want to be pure management — I need to stay hands-on with code. If I'm not shipping, I'm not learning.",
+        "Senior to staff-level, with deeper expertise in distributed systems – event sourcing, CQRS, observability patterns, maybe Rust or Go as a second backend language. I want to be the person who can look at a messy architecture diagram and immediately see where the bottlenecks and failure domains are. Possibly team lead, but I never want to be pure management – I need to stay hands-on with code. If I'm not shipping, I'm not learning.",
     },
     {
       question: "Why NestJS? What draws you to that ecosystem?",
       answer:
-        "Structure at scale. NestJS gives you dependency injection, modules, guards, interceptors, pipes — all the patterns that make a codebase navigable when it grows beyond a dozen endpoints. It's opinionated in a way that reduces decision fatigue on a team: there's a clear way to structure a controller, a service, a module. TypeScript-first is non-negotiable for me at this point; the type system catches entire categories of bugs before they reach production. And the NestJS + Nx monorepo combination scales from a single service to a full microservice fleet without rearchitecting.",
+        "Structure at scale. NestJS gives you dependency injection, modules, guards, interceptors, pipes – all the patterns that make a codebase navigable when it grows beyond a dozen endpoints. It's opinionated in a way that reduces decision fatigue on a team: there's a clear way to structure a controller, a service, a module. TypeScript-first is non-negotiable for me at this point; the type system catches entire categories of bugs before they reach production. And the NestJS + Nx monorepo combination scales from a single service to a full microservice fleet without rearchitecting.",
     },
     {
       question: "This CV site has no database, no frontend framework, and deliberately no LLM. What's the thinking?",
       answer:
-        "Constraints breed focus. One Hono Worker running on Cloudflare's edge, one TypeScript file as the data source, zero moving parts to maintain, zero infrastructure to pay for, zero databases to back up. The connecting agent's model is the brain — my server is just pure data lookups. It's also a philosophical choice: I'm not trying to AI-wash a résumé. I'm giving an AI agent the tools to discover the truth about my experience, using its own reasoning. That's honest, and it's a better demo than any LLM wrapper I could build.",
+        "Constraints breed focus. One Hono Worker running on Cloudflare's edge, one TypeScript file as the data source, zero moving parts to maintain, zero infrastructure to pay for, zero databases to back up. The connecting agent's model is the brain – my server is just pure data lookups. It's also a philosophical choice: I'm not trying to AI-wash a résumé. I'm giving an AI agent the tools to discover the truth about my experience, using its own reasoning. That's honest, and it's a better demo than any LLM wrapper I could build.",
     },
   ],
 };
@@ -379,7 +379,7 @@ export function cvToMarkdown(data: CV = cv): string {
   lines.push("");
   for (const job of data.experience) {
     lines.push(
-      `### ${job.role} — ${job.company}, ${job.location} (${job.start} – ${job.end})`,
+      `### ${job.role} – ${job.company}, ${job.location} (${job.start} – ${job.end})`,
     );
     for (const bullet of job.bullets) lines.push(`- ${bullet}`);
     lines.push("");
@@ -388,7 +388,7 @@ export function cvToMarkdown(data: CV = cv): string {
   lines.push("## Projects");
   lines.push("");
   for (const project of data.projects) {
-    lines.push(`### ${project.name} — ${project.url}`);
+    lines.push(`### ${project.name} – ${project.url}`);
     lines.push(`_${project.stack.join(", ")}_`);
     for (const bullet of project.bullets) lines.push(`- ${bullet}`);
     lines.push("");
@@ -397,14 +397,14 @@ export function cvToMarkdown(data: CV = cv): string {
   lines.push("## Education");
   lines.push("");
   for (const edu of data.education) {
-    lines.push(`- **${edu.institution}** — ${edu.qualification} (${edu.start} – ${edu.end})`);
+    lines.push(`- **${edu.institution}** – ${edu.qualification} (${edu.start} – ${edu.end})`);
   }
   lines.push("");
 
   lines.push("## Languages");
   lines.push("");
   for (const lang of data.languages) {
-    lines.push(`- **${lang.language}**: ${lang.level}${lang.details ? ` — ${lang.details}` : ""}`);
+    lines.push(`- **${lang.language}**: ${lang.level}${lang.details ? ` – ${lang.details}` : ""}`);
   }
   lines.push("");
 
@@ -412,7 +412,7 @@ export function cvToMarkdown(data: CV = cv): string {
   if (data.hobbies.length > 0) {
     lines.push("---");
     lines.push("");
-    lines.push(`_Off the clock: ${data.hobbies.join(", ").toLowerCase()}. Nobody asked, but you scrolled all the way down here, so — congrats, you found it._`);
+    lines.push(`_Off the clock: ${data.hobbies.join(", ").toLowerCase()}. Nobody asked, but you scrolled all the way down here, so – congrats, you found it._`);
     lines.push("");
   }
 

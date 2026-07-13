@@ -1,7 +1,7 @@
-// cv.ipko.hu — one Hono app on Cloudflare Workers.
+// cv.ipko.hu – one Hono app on Cloudflare Workers.
 //
-// Phase 1: the real flex — an MCP server on `ALL /mcp` that lets an agent
-// interview Bálint. Content negotiation, the injection joke, and the pretty
+// Phase 1: the real flex – an MCP server on `ALL /mcp` that lets an agent
+// interview me. Content negotiation, the injection joke, and the pretty
 // HTML CV land in Phases 2–3; for now `GET /` is a plain pointer.
 
 import { Hono } from "hono";
@@ -54,14 +54,14 @@ app.use("/mcp", async (c, next) => {
     const key = c.req.header("cf-connecting-ip") ?? "global";
     const { success } = await limiter.limit({ key });
     if (!success) {
-      return c.text("Rate limit exceeded — slow down and try again shortly.\n", 429);
+      return c.text("Rate limit exceeded – slow down and try again shortly.\n", 429);
     }
   }
   return next();
 });
 
 // Stateless MCP: a fresh server + transport per request. This is the
-// recommended shape for serverless / Workers isolates — no session state to
+// recommended shape for serverless / Workers isolates – no session state to
 // carry, and `StreamableHTTPTransport()` with no options is stateless by
 // default (no sessionIdGenerator).
 app.all("/mcp", async (c) => {
@@ -92,7 +92,7 @@ app.get("/", (c) => {
         timezone: cf?.timezone,
         isp: cf?.asOrganization,
       };
-      // The response now reflects the visitor's own IP/geo — never cache it.
+      // The response now reflects the visitor's own IP/geo – never cache it.
       c.header("Cache-Control", "no-store");
       return c.html(renderHtml({ visitor }));
     }
@@ -103,7 +103,7 @@ app.get("/", (c) => {
   }
 });
 
-// /llms.txt — same clean content for everyone; points AI agents at /mcp.
+// /llms.txt – same clean content for everyone; points AI agents at /mcp.
 app.get("/llms.txt", (c) => c.text(renderLlmsTxt()));
 
 // SEO plumbing.
@@ -113,7 +113,7 @@ app.get("/sitemap.xml", (c) => {
   return c.body(renderSitemap());
 });
 
-// Human guide — what the site does, MCP setup, FAQ.
+// Human guide – what the site does, MCP setup, FAQ.
 app.get("/guide", (c) => c.html(renderGuide()));
 
 export default app;

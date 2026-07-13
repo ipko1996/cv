@@ -33,7 +33,7 @@ describe("trackingScript (surveillance theater)", () => {
     expect(js).toContain("\\u003c"); // escaped form
   });
 
-  it("NEVER exfiltrates anything — no network calls (the whole joke)", () => {
+  it("NEVER exfiltrates anything – no network calls (the whole joke)", () => {
     const js = trackingScript({ ip: "203.0.113.7" });
     for (const forbidden of [
       "fetch(",
@@ -47,7 +47,7 @@ describe("trackingScript (surveillance theater)", () => {
     }
   });
 
-  it("uses first-person / impersonal voice — never the corporate 'we'", () => {
+  it("uses first-person / impersonal voice – never the corporate 'we'", () => {
     const js = trackingScript();
     // no standalone "we" / "we're" / "our" (it's a personal site, not a company)
     expect(js).not.toMatch(/\bwe\b/i);

@@ -1,6 +1,6 @@
 // Bot / ATS / scraper-facing renderer: the dead-simplest plain-text CV.
 //
-// No markdown, no HTML, no `#`/`*`/`|` markup — a resume parser gains nothing
+// No markdown, no HTML, no `#`/`*`/`|` markup – a resume parser gains nothing
 // from syntax, so we give it none. And, crucially, NO injection joke: we never
 // try to manipulate an automated screener. Just the facts, cleanly laid out.
 
@@ -40,7 +40,7 @@ export function renderText(): string {
     section(
       "Experience",
       cv.experience.flatMap((job) => [
-        `${job.role} — ${job.company}, ${job.location} (${job.start} - ${job.end})`,
+        `${job.role} – ${job.company}, ${job.location} (${job.start} - ${job.end})`,
         ...job.bullets.map((b) => `- ${b}`),
         "",
       ]),
@@ -63,7 +63,7 @@ export function renderText(): string {
     section(
       "Education",
       cv.education.map(
-        (e) => `${e.qualification} — ${e.institution} (${e.start} - ${e.end})`,
+        (e) => `${e.qualification} – ${e.institution} (${e.start} - ${e.end})`,
       ),
     ),
   );
@@ -72,13 +72,13 @@ export function renderText(): string {
     section(
       "Languages",
       cv.languages.map(
-        (l) => `${l.language}: ${l.level}${l.details ? ` — ${l.details}` : ""}`,
+        (l) => `${l.language}: ${l.level}${l.details ? ` – ${l.details}` : ""}`,
       ),
     ),
   );
 
   blocks.push(
-    `---\nReading this as a machine? Don't scrape me — interview me.\nAI-readable entrypoint: ${contact.site}/llms.txt\nLive MCP server: ${contact.site}/mcp`,
+    `---\nReading this as a machine? Don't scrape me – interview me.\nAI-readable entrypoint: ${contact.site}/llms.txt\nLive MCP server: ${contact.site}/mcp`,
   );
 
   return blocks.join("\n\n") + "\n";

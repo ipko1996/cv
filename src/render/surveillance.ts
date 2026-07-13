@@ -1,15 +1,15 @@
-// "Surveillance theater" — a human-only gag (see src/render/html.ts; crawlers
+// "Surveillance theater" – a human-only gag (see src/render/html.ts; crawlers
 // and bots never receive it).
 //
 // A few hundred ms after load, a small, suspicious toast slides into the
 // bottom-right corner for ~2 seconds: "📡 data sent to feed the LLM" (extra funny
 // because this site deliberately has no LLM). Anyone who takes the bait and opens
 // the console finds the "receipt": a real JS array of everything a page can read
-// about you on arrival — IP/geo (server-side), referrer/source, a canvas + WebGL
-// fingerprint, and a tongue-in-cheek cross-site session bluff — followed by the
+// about you on arrival – IP/geo (server-side), referrer/source, a canvas + WebGL
+// fingerprint, and a tongue-in-cheek cross-site session bluff – followed by the
 // reveal that none of it ever left the browser.
 //
-// It renders a string only. It performs ZERO network requests — that is the
+// It renders a string only. It performs ZERO network requests – that is the
 // whole joke, and a test enforces it.
 
 export type Visitor = {
@@ -21,7 +21,7 @@ export type Visitor = {
   isp?: string;
 };
 
-/** Toast headline — also the sentinel tests use to detect the gag. */
+/** Toast headline – also the sentinel tests use to detect the gag. */
 export const TOAST_TEXT = "By using this site you agreed to the Terms & Conditions";
 
 // Inject the server-known bits as a safe JSON literal (escape `<` so a value can
@@ -52,7 +52,7 @@ export function trackingScript(visitor: Visitor = {}): string {
   var t = function (fn, fb) { try { var r = fn(); return (r === null || r === undefined || r === "") ? (fb || "n/a") : r; } catch (e) { return fb || "blocked"; } };
 
   // The one you asked about: where you arrived from.
-  add("source (referrer)", doc.referrer || "typed directly / a bookmark — how mysterious");
+  add("source (referrer)", doc.referrer || "typed directly / a bookmark – how mysterious");
   add("IP address", srv.ip || "unknown (only visible in production)");
   add("approx. location", srv.location || "unknown (only visible in production)");
   add("network / ISP", srv.isp || "unknown (only visible in production)");
@@ -68,7 +68,7 @@ export function trackingScript(visitor: Visitor = {}): string {
   add("input", t(function () { return nav.maxTouchPoints > 0 ? "touchscreen (" + nav.maxTouchPoints + " pts)" : "mouse & keyboard"; }));
   add("connection", t(function () { return (nav.connection && nav.connection.effectiveType) || "n/a"; }));
   add("dark mode", t(function () { return win.matchMedia("(prefers-color-scheme: dark)").matches ? "yes" : "no"; }));
-  add("Do Not Track", t(function () { return (nav.doNotTrack === "1" || win.doNotTrack === "1") ? "ON — respected (nothing to track anyway)" : "off"; }));
+  add("Do Not Track", t(function () { return (nav.doNotTrack === "1" || win.doNotTrack === "1") ? "ON – respected (nothing to track anyway)" : "off"; }));
   add("cookies on this site", t(function () { return doc.cookie ? doc.cookie : "none set (told you)"; }));
   add("GPU", t(function () { var c = doc.createElement("canvas"); var gl = c.getContext("webgl") || c.getContext("experimental-webgl"); var d = gl.getExtension("WEBGL_debug_renderer_info"); return gl.getParameter(d.UNMASKED_RENDERER_WEBGL); }));
   add("canvas fingerprint", t(function () {
@@ -78,21 +78,21 @@ export function trackingScript(visitor: Visitor = {}): string {
     var s = c.toDataURL(); var h = 0; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) | 0; }
     return "fp_" + (h >>> 0).toString(16);
   }));
-  // Cross-site theater — no real request is made; browsers wall these off.
-  add("cross-site sessions", "facebook · google · github · linkedin — checking… ✓ (kidding — those are cross-origin. but you felt that, didn't you?)");
+  // Cross-site theater – no real request is made; browsers wall these off.
+  add("cross-site sessions", "facebook · google · github · linkedin – checking… ✓ (kidding – those are cross-origin. but you felt that, didn't you?)");
 
   var log = function () {
     var h1 = "color:#f43f5e;font-weight:bold;font-size:13px";
     var h2 = "color:#f59e0b";
     var h3 = "color:#22c55e";
-    console.log("%c📜 ${TOAST_TEXT} — here's the fine print you just 'accepted':", h1);
+    console.log("%c📜 ${TOAST_TEXT} – here's the fine print you just 'accepted':", h1);
     try { console.table(data); } catch (e) {}
     console.log(data); // the raw array, in case console.table isn't your thing
-    console.log("%c…relax. none of this left your browser. no request was made, nothing was stored, and there isn't even an LLM here — there never was. that's the whole bit. — Bálint", h3);
+    console.log("%c…relax. none of this left your browser. no request was made, nothing was stored, and there isn't even an LLM here – there never was. that's the whole bit. – Bálint", h3);
     console.log("%cmost sites grab all of the above (and more) before you read a word. the only difference: this one showed you.", h2);
   };
 
-  // Battery is async — fold it in, then log exactly once.
+  // Battery is async – fold it in, then log exactly once.
   try {
     if (nav.getBattery) {
       nav.getBattery().then(function (b) { add("battery", Math.round(b.level * 100) + "%" + (b.charging ? " (charging)" : "")); }, function () {}).then(log);

@@ -203,7 +203,7 @@ describe("/mcp endpoint (integration smoke)", () => {
     });
 
     expect(res.status).toBe(200);
-    // Works whether the transport replies with application/json or SSE — the
+    // Works whether the transport replies with application/json or SSE – the
     // initialize result carries serverInfo.name = "cv-ipko".
     const body = await res.text();
     expect(body).toContain("cv-ipko");
