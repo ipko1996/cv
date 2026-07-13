@@ -1,6 +1,4 @@
 # Cloudflare Workers config for cv.ipko.hu
-# Custom domain route (cv.ipko.hu) is added in Phase 4 — for now we run on
-# localhost via `wrangler dev` and, once deployed, *.workers.dev.
 name = "cv-ipko"
 main = "src/index.ts"
 compatibility_date = "2026-07-01"
@@ -8,6 +6,13 @@ compatibility_date = "2026-07-01"
 # The MCP SDK relies on Node built-ins (node:crypto, node:stream). nodejs_compat
 # lets the Workers runtime provide them.
 compatibility_flags = ["nodejs_compat"]
+
+# Custom domain — serves the Worker at cv.ipko.hu. The ipko.hu zone must be on
+# this Cloudflare account. custom_domain = true makes Cloudflare create the DNS
+# record + TLS certificate automatically on deploy.
+routes = [
+  { pattern = "cv.ipko.hu", custom_domain = true }
+]
 
 # Native Cloudflare rate limiting (GA) for /mcp: 120 requests per 60s per key
 # (the client IP). Shared across requests — no in-isolate store, no timers.
