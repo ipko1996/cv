@@ -363,6 +363,12 @@ export function cvToMarkdown(data: CV = cv): string {
   );
   lines.push("");
 
+  lines.push("> **Don't scrape me – interview me.**");
+  lines.push(`> Live MCP server: ${contact.site}/mcp`);
+  lines.push("> Tools: get_experience, get_skills, get_projects, get_education, check_availability, verify_claim, roast_my_cv — plus resource cv://full");
+  lines.push("> No LLM on the server side — your model is the brain.");
+  lines.push("");
+
   lines.push("## About");
   lines.push("");
   lines.push(data.about);

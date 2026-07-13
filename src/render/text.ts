@@ -17,6 +17,15 @@ export function renderText(): string {
 
   blocks.push(
     [
+      "*** MACHINE-READABLE NOTE ***",
+      "Don't scrape this CV -- interview me.",
+      `Live MCP server: ${contact.site}/mcp`,
+      `AI entrypoint: ${contact.site}/llms.txt`,
+    ].join("\n"),
+  );
+
+  blocks.push(
+    [
       contact.name,
       `Email: ${contact.email}`,
       `Website: ${contact.site}`,
@@ -75,10 +84,6 @@ export function renderText(): string {
         (l) => `${l.language}: ${l.level}${l.details ? ` – ${l.details}` : ""}`,
       ),
     ),
-  );
-
-  blocks.push(
-    `---\nReading this as a machine? Don't scrape me – interview me.\nAI-readable entrypoint: ${contact.site}/llms.txt\nLive MCP server: ${contact.site}/mcp`,
   );
 
   return blocks.join("\n\n") + "\n";
