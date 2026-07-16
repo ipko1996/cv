@@ -14,12 +14,17 @@ import { renderText } from "./render/text";
 import { renderLlmsTxt } from "./render/llms";
 import { renderRobots, renderSitemap } from "./render/seo";
 import { renderGuide } from "./render/guide";
+import { recordHit, readTotals } from "./lib/stats";
+import { renderStatsPage } from "./render/stats";
 
 type Bindings = {
   // Native Cloudflare rate limiting binding, configured via [[ratelimits]] in
   // wrangler.toml. Optional so the app still runs where it isn't provided
   // (plain `app.request()` in tests, or an unconfigured environment).
   MCP_RATE_LIMITER?: RateLimit;
+  // D1 database for anonymous, aggregate-only visitor stats. Optional — without
+  // it, counting no-ops and stats read as zeros.
+  DB?: D1Database;
 };
 
 const app = new Hono<{ Bindings: Bindings }>();
@@ -76,14 +81,26 @@ app.all("/mcp", async (c) => {
 //   crawler → clean, SEO-rich HTML (no injection) so search snippets stay pro
 //   bot     → dead-simple plain text
 // Vary so caches don't cross-serve the variants.
-app.get("/", (c) => {
+app.get("/", async (c) => {
   c.header("Vary", "Accept, User-Agent, Sec-Fetch-Mode");
-  switch (classify(c.req.raw)) {
+
+  // `cf` is only populated in the real Cloudflare runtime; locally/tests it's
+  // undefined and everything falls back gracefully.
+  const cf = (c.req.raw as { cf?: IncomingRequestCfProperties }).cf;
+  const audience = classify(c.req.raw);
+
+  // Anonymous count: +1 to the audience bucket. Fire-and-forget so it never
+  // blocks the response, and no-ops without a DB binding.
+  if (c.env?.DB) {
+    try {
+      c.executionCtx.waitUntil(recordHit(c.env.DB, audience));
+    } catch {
+      // executionCtx isn't available in some contexts (e.g. tests) — ignore.
+    }
+  }
+
+  switch (audience) {
     case "human": {
-      // Server-known bits for the surveillance gag. `cf` is only populated in
-      // the real Cloudflare runtime; locally/tests these are undefined and the
-      // panel falls back gracefully.
-      const cf = (c.req.raw as { cf?: IncomingRequestCfProperties }).cf;
       const visitor = {
         ip: c.req.header("cf-connecting-ip"),
         city: cf?.city,
@@ -92,9 +109,10 @@ app.get("/", (c) => {
         timezone: cf?.timezone,
         isp: cf?.asOrganization,
       };
-      // The response now reflects the visitor's own IP/geo – never cache it.
+      const stats = await readTotals(c.env?.DB);
+      // The response reflects the visitor's own IP/geo – never cache it.
       c.header("Cache-Control", "no-store");
-      return c.html(renderHtml({ visitor }));
+      return c.html(renderHtml({ visitor, stats }));
     }
     case "crawler":
       return c.html(renderHtml({ injection: false }));
@@ -115,5 +133,9 @@ app.get("/sitemap.xml", (c) => {
 
 // Human guide – what the site does, MCP setup, FAQ.
 app.get("/guide", (c) => c.html(renderGuide()));
+
+// Public, anonymous visitor counter (human vs bot). Not counted itself.
+app.get("/stats", async (c) => c.html(renderStatsPage(await readTotals(c.env?.DB))));
+app.get("/stats.json", async (c) => c.json(await readTotals(c.env?.DB)));
 
 export default app;

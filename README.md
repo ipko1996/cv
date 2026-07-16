@@ -61,6 +61,32 @@ left the browser. Lives in `src/render/surveillance.ts`.
 - The human `GET /` response reflects the visitor's own IP/geo, so it's served
   `Cache-Control: no-store`.
 
+### Visitor counter (anonymous, on-theme)
+
+Every `GET /` does a single `+1` to one of three audience buckets (human /
+crawler / bot) in a **Cloudflare D1** table — no IP, no cookie, no dates, no
+per-visitor rows, nothing tied to a person. That aggregate-only design keeps the
+"I don't track you" promise honest and stays GDPR-clean (anonymous counts aren't
+personal data, so no consent banner). The payoff is the human-vs-machine ratio.
+(For anything deeper, the Cloudflare/D1 dashboard is right there.)
+
+- **`GET /stats`** — a small page: the three all-time totals as a bar comparison
+  plus the "machines are winning" verdict (`noindex`).
+- **`GET /stats.json`** — the flat totals `{ human, crawler, bot }`.
+- A one-line counter on the human homepage.
+
+Data layer is `src/lib/stats.ts` (all D1 calls guarded — writes no-op and reads
+return zeros without a binding, so tests and local dev run fine). Schema:
+`migrations/0001_init.sql` (a single `counters` table).
+
+**Setup (one-time, before deploy):**
+
+```sh
+wrangler d1 create cv-stats        # paste the printed database_id into wrangler.toml
+wrangler d1 execute cv-stats --local  --file=./migrations/0001_init.sql   # local dev
+wrangler d1 execute cv-stats --remote --file=./migrations/0001_init.sql   # production
+```
+
 ### SEO
 
 Every HTML response carries full SEO metadata in `<head>` (title, meta

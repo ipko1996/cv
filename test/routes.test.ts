@@ -114,6 +114,39 @@ describe("SEO plumbing", () => {
   });
 });
 
+describe("visitor stats", () => {
+  it("serves /stats as HTML even with no DB (zeros)", async () => {
+    const res = await app.request("/stats");
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toContain("text/html");
+    const body = await res.text();
+    expect(body).toContain("Who's actually visiting");
+    expect(body).toContain("No IP is"); // the anonymity note
+    expect(body).toContain('name="robots" content="noindex"');
+  });
+
+  it("serves /stats.json as the flat totals even with no DB (zeros)", async () => {
+    const res = await app.request("/stats.json");
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toContain("application/json");
+    const data = await res.json();
+    expect(data).toEqual({ human: 0, crawler: 0, bot: 0 });
+  });
+
+  it("shows the counter line on the human homepage", async () => {
+    const res = await app.request("/", {
+      headers: {
+        "user-agent": CHROME_UA,
+        accept: "text/html",
+        "sec-fetch-mode": "navigate",
+      },
+    });
+    const body = await res.text();
+    expect(body).toContain("class=\"stats-line\"");
+    expect(body).toContain("machines"); // "N humans · M machines"
+  });
+});
+
 describe("injection-leak guard", () => {
   it("keeps the injection marker in the human HTML only", () => {
     expect(renderHtml().toLowerCase()).toContain(INJECTION_MARKER); // human (default)

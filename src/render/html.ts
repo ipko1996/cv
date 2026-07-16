@@ -7,6 +7,8 @@
 
 import { cv, skillCategoryLabel, type SkillCategory } from "../data/cv";
 import { trackingScript, type Visitor } from "./surveillance";
+import { homepageStatsLine } from "./stats";
+import type { Totals } from "../lib/stats";
 
 // Stable sentinel embedded in the joke. Tests assert it appears in the human
 // HTML and NEVER in the crawler / bot output – the guardrail of the whole site.
@@ -140,6 +142,9 @@ const STYLE = `
     color: #666; font-size: .85rem;
   }
   footer code { background: rgba(0,0,0,.06); padding: .05rem .3rem; border-radius: .25rem; }
+  .stats-line { margin: 2rem 0 0; padding: .7rem .9rem; border: 1px solid #e5e5e5; border-radius: .5rem;
+    background: #fafafa; font-size: .9rem; text-align: center; }
+  .stats-line strong { font-variant-numeric: tabular-nums; }
   @media (prefers-color-scheme: dark) {
     body { color: #e6e6e6; background: #121212; }
     .contact, .meta { color: #aaa; }
@@ -149,6 +154,7 @@ const STYLE = `
     .inject code { background: rgba(255,255,255,.1); }
     footer { border-top-color: #333; color: #999; }
     footer code { background: rgba(255,255,255,.1); }
+    .stats-line { background: #1a1a1a; border-color: #333; }
   }
 `;
 
@@ -202,6 +208,8 @@ export type RenderHtmlOptions = {
   injection?: boolean;
   /** Server-known visitor bits (IP / geo / ISP) for the surveillance panel. Human view only. */
   visitor?: Visitor;
+  /** Anonymous all-time totals for the homepage counter line. Human view only. */
+  stats?: Totals;
 };
 
 /**
@@ -210,7 +218,7 @@ export type RenderHtmlOptions = {
  * SEO-friendly crawler view (neither gag, no client script).
  */
 export function renderHtml(opts: RenderHtmlOptions = {}): string {
-  const { injection = true, visitor } = opts;
+  const { injection = true, visitor, stats } = opts;
   const { contact } = cv;
   return `<!doctype html>
 <html lang="en">
@@ -237,6 +245,7 @@ ${experienceSection()}
 ${projectsSection()}
 ${educationSection()}
 ${languagesSection()}
+${injection && stats ? homepageStatsLine(stats) : ""}
 <footer>
   Reading this as a machine? There's a clean, AI-readable version at
   <a href="/llms.txt"><code>/llms.txt</code></a>, and a live MCP server at

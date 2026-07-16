@@ -22,5 +22,13 @@ name = "MCP_RATE_LIMITER"
 namespace_id = "1001"
 simple = { limit = 120, period = 60 }
 
+# Anonymous, aggregate-only visitor stats (human vs bot). Create the DB with
+# `wrangler d1 create cv-stats` and paste the real database_id below, then apply
+# the schema: `wrangler d1 execute cv-stats --remote --file=./migrations/0001_init.sql`.
+[[d1_databases]]
+binding = "DB"
+database_name = "cv-stats"
+database_id = "8d4d5ffd-8969-41b0-942d-ffd9e056e646"
+
 [observability]
 enabled = true
