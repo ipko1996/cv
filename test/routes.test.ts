@@ -177,4 +177,10 @@ describe("GET /guide", () => {
     expect(body).toContain("FAQ");
     expect(body).not.toContain(INJECTION_MARKER);
   });
+
+  it("answers the event loop question in the FAQ and points to deep_dive", async () => {
+    const body = await (await app.request("/guide")).text();
+    expect(body).toContain("how the event loop works in JavaScript");
+    expect(body).toContain("<code>deep_dive</code>");
+  });
 });

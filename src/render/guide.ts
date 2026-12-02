@@ -73,6 +73,15 @@ function routesTable(): string {
   return `<table><thead><tr><th>Route</th><th>Description</th></tr></thead><tbody>${cells}</tbody></table>`;
 }
 
+// The event loop answer is pulled from the interview Q&A data so the guide and
+// the MCP prompt never drift apart. Plain text there → escape, then mark up the
+// tool name.
+function eventLoopFaq(): [string, string][] {
+  const qa = cv.commonQa.find((q) => q.question.toLowerCase().includes("event loop"));
+  if (!qa) return [];
+  return [[qa.question, esc(qa.answer).replace("deep_dive", "<code>deep_dive</code>")]];
+}
+
 function faq(): string {
   const items: [string, string][] = [
     [
@@ -95,6 +104,7 @@ function faq(): string {
       "What languages and tools do you work with?",
       `TypeScript, NestJS, React, Next.js, Nx monorepos, PostgreSQL, Redis, Docker, AWS, and more. The full list is available by asking the MCP server via <code>get_skills</code>, or just read the <a href="/">homepage CV</a>.`,
     ],
+    ...eventLoopFaq(),
     [
       "Is this all just a gimmick?",
       "Partially – the prompt-injection joke is definitely a bit. But the MCP server is real and fully functional. It's also a statement: in a world where recruiters scan CVs with AI, why not give candidates the same capability?",
