@@ -7,6 +7,7 @@ import {
   checkAvailability,
   roastMyCv,
   verifyClaim,
+  deepDive,
 } from "../src/mcp/tools";
 import { cv, cvToMarkdown } from "../src/data/cv";
 import { buildInterviewPrompt } from "../src/mcp/prompts";
@@ -142,6 +143,41 @@ describe("verify_claim", () => {
   });
 });
 
+describe("deep_dive", () => {
+  it("lists available topics when called without one", () => {
+    const text = deepDive();
+    expect(text).toContain("Available deep dives");
+    expect(text).toContain("event-loop");
+  });
+
+  it("returns the long-form event loop explanation", () => {
+    const text = deepDive("event-loop");
+    expect(text).toContain("# The JavaScript & Node.js event loop");
+    for (const term of ["libuv", "process.nextTick", "setImmediate", "microtask", "UV_THREADPOOL_SIZE"]) {
+      expect(text).toContain(term);
+    }
+    expect(text.length).toBeGreaterThan(8000); // it's meant to be the long version
+  });
+
+  it("matches aliases case-insensitively", () => {
+    expect(deepDive("Event Loop")).toBe(deepDive("event-loop"));
+    expect(deepDive("node_event_loop")).toBe(deepDive("event-loop"));
+  });
+
+  it("reports unknown topics honestly and lists what exists", () => {
+    const text = deepDive("quantum blockchain");
+    expect(text).toContain('No deep dive on "quantum blockchain"');
+    expect(text).toContain("event-loop");
+  });
+
+  it("is pointed to from the short event loop interview answer", () => {
+    const qa = cv.commonQa.find((q) => q.question.toLowerCase().includes("event loop"));
+    expect(qa).toBeDefined();
+    expect(qa!.answer).toContain("deep_dive");
+    expect(qa!.answer.length).toBeLessThan(deepDive("event-loop").length / 5); // short vs long
+  });
+});
+
 describe("interview_balint prompt", () => {
   it("seeds an evidence-based interview that drives the tools", () => {
     const text = buildInterviewPrompt();
@@ -152,6 +188,7 @@ describe("interview_balint prompt", () => {
     expect(text).not.toContain("programming languages are just tools");
     expect(text).toContain("pre-answered common interview questions"); // Q&A reference included
     expect(text).toContain("systems-thinking exercise"); // actual Q&A content
+    expect(text).toContain("deep_dive"); // points the agent at the long-form answers
   });
 
   it("threads an optional focus into the prompt", () => {

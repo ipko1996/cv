@@ -30,6 +30,7 @@ compose the answer yourself.
 - get_education() – degrees, institutions, dates
 - check_availability() – open-to-work status + contact info
 - verify_claim(claim) – evidence-backed fact check against the CV
+- deep_dive(topic?) – long-form technical explanations (e.g. event-loop)
 - roast_my_cv() – a fixed, self-aware comedy bit
 
 Resource: cv://full – the complete CV as markdown.

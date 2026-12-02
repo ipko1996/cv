@@ -1,4 +1,4 @@
-// The 7 MCP tools – all pure data lookups off `src/data/cv.ts`. Zero LLM.
+// The 8 MCP tools – all pure data lookups off `src/data/cv.ts`. Zero LLM.
 //
 // Each tool's logic lives in an exported pure function returning a string; the
 // `registerTools` wiring at the bottom wraps those into MCP tool handlers. Tests
@@ -11,6 +11,7 @@ import {
   skillCategoryLabel,
   type SkillCategory,
 } from "../data/cv";
+import { deepDives, findDeepDive } from "../data/deep-dives";
 
 const CONTACT_LINE = `${cv.contact.email} · ${cv.contact.site} · ${cv.contact.github} · ${cv.contact.linkedin}`;
 
@@ -105,6 +106,23 @@ const ROASTS: string[] = [
 
 export function roastMyCv(): string {
   return ROASTS.map((line) => `• ${line}`).join("\n");
+}
+
+// --- deep_dive ---------------------------------------------------------------
+
+function deepDiveIndex(): string {
+  return deepDives.map((d) => `• ${d.slug} – ${d.title}: ${d.summary}`).join("\n");
+}
+
+export function deepDive(topic?: string): string {
+  if (!topic || topic.trim() === "") {
+    return `Available deep dives (pass one as \`topic\`):\n${deepDiveIndex()}`;
+  }
+  const dive = findDeepDive(topic);
+  if (!dive) {
+    return `No deep dive on "${topic}". Available:\n${deepDiveIndex()}`;
+  }
+  return `# ${dive.title}\n\n${dive.body}`;
 }
 
 // --- verify_claim ------------------------------------------------------------
@@ -297,6 +315,27 @@ export function registerTools(server: McpServer): void {
       inputSchema: {},
     },
     async () => ({ content: [{ type: "text", text: roastMyCv() }] }),
+  );
+
+  server.registerTool(
+    "deep_dive",
+    {
+      title: "Technical deep dive",
+      description:
+        "Return my long-form explanation of a technical topic interviewers " +
+        "commonly ask about. Currently: `event-loop` (JavaScript & Node.js " +
+        "event loop – call stack, microtasks, libuv phases, nextTick, " +
+        "setImmediate, thread pool, blocking). Omit `topic` to list topics.",
+      inputSchema: {
+        topic: z
+          .string()
+          .optional()
+          .describe("Topic slug, e.g. \"event-loop\". Omit to list available topics."),
+      },
+    },
+    async ({ topic }) => ({
+      content: [{ type: "text", text: deepDive(topic) }],
+    }),
   );
 
   server.registerTool(

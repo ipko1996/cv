@@ -89,7 +89,7 @@ function faq(): string {
     ],
     [
       "Can I interview you right now?",
-      `Yes. Point any MCP-compatible client at <code>${SITE}/mcp</code>. The server exposes tools like <code>get_experience</code>, <code>get_skills</code>, <code>verify_claim</code>, and an <code>interview_balint</code> prompt that seeds a structured interview. See the setup snippets above.`,
+      `Yes. Point any MCP-compatible client at <code>${SITE}/mcp</code>. The server exposes tools like <code>get_experience</code>, <code>get_skills</code>, <code>verify_claim</code>, <code>deep_dive</code> (long-form answers, e.g. the event loop), and an <code>interview_balint</code> prompt that seeds a structured interview. See the setup snippets above.`,
     ],
     [
       "What languages and tools do you work with?",
@@ -138,7 +138,8 @@ export function renderGuide(): string {
   There is <strong>no LLM on the server side</strong> – the server only serves pure CV data.
   The intelligence comes from the AI assistant that connects to it. The MCP also includes
   <strong>pre-answered common interview questions</strong> so the agent has substantive
-  answers to reference – without any AI-generated fluff.
+  answers to reference – without any AI-generated fluff – plus long-form technical
+  deep dives (starting with the JavaScript / Node.js event loop) via <code>deep_dive</code>.
 </p>
 </section>
 

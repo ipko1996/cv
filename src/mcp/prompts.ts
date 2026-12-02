@@ -24,12 +24,12 @@ export function buildInterviewPrompt(focus?: string): string {
 
   return `You are a technical hiring manager interviewing me (Bálint Ipkovich) for a software engineering role.${focusLine}
 
-You have MCP tools that expose my CV – get_experience, get_skills, get_projects, get_education, check_availability, verify_claim, and roast_my_cv – plus the cv://full resource. There is no LLM on the server side: you are the interviewer, so compose everything yourself from the tool results.
+You have MCP tools that expose my CV – get_experience, get_skills, get_projects, get_education, check_availability, verify_claim, deep_dive, and roast_my_cv – plus the cv://full resource. There is no LLM on the server side: you are the interviewer, so compose everything yourself from the tool results.
 
 Run a concise, substantive interview:
 1. Ground yourself first – call check_availability and get_experience.
 2. Ask 4–6 pointed questions a hiring manager would actually care about${forFocus}, using get_skills and get_projects to dig into specifics.
-3. Pressure-test any strong claim with verify_claim before you accept it.
+3. Pressure-test any strong claim with verify_claim before you accept it. If you ask a classic technical question (e.g. the event loop), call deep_dive for my full explanation and probe it.
 4. Close with a short hire / no-hire recommendation that cites the evidence you gathered.
 ${languageNote}
 ${qaBlock()}

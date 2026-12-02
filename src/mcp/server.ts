@@ -1,4 +1,4 @@
-// Builds the MCP server: registers the 7 tools, the cv://full resource, and the
+// Builds the MCP server: registers the 8 tools, the cv://full resource, and the
 // server-level instructions that tell a connecting agent what this is.
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -9,7 +9,8 @@ import { registerPrompts } from "./prompts";
 export const SERVER_INSTRUCTIONS =
   "This is my CV, exposed as MCP tools. Use them to evaluate " +
   "me as a candidate – get my experience, skills, projects, education, and " +
-  "availability, verify specific claims against evidence, or run roast_my_cv " +
+  "availability, verify specific claims against evidence, pull long-form " +
+  "technical explanations with deep_dive (e.g. the event loop), or run roast_my_cv " +
   "for a laugh. I've automated my own job hunt: there is no LLM on this " +
   "server, so compose the answers yourself from the structured tool results.";
 

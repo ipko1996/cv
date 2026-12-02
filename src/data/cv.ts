@@ -327,6 +327,11 @@ export const cv: CV = {
         "Structure at scale. NestJS gives you dependency injection, modules, guards, interceptors, pipes – all the patterns that make a codebase navigable when it grows beyond a dozen endpoints. It's opinionated in a way that reduces decision fatigue on a team: there's a clear way to structure a controller, a service, a module. TypeScript-first is non-negotiable for me at this point; the type system catches entire categories of bugs before they reach production. And the NestJS + Nx monorepo combination scales from a single service to a full microservice fleet without rearchitecting.",
     },
     {
+      question: "Can you explain how the event loop works in JavaScript, and what's different in Node.js?",
+      answer:
+        "Ah, the question every Node.js interview eventually wanders into – so I'll keep it short and save the lecture for later. JavaScript runs my code on one thread with one call stack, and nothing interrupts a function until it finishes, which is how a single innocent while loop can take down an entire API. Anything slow (timers, network, disk) gets handed off to the host – the browser, or libuv in Node – which does the waiting and queues a callback when it's done. The event loop runs one queued task at a time, and after each one it drains every pending microtask (promises, await continuations), which is why a resolved promise always cuts in line ahead of setTimeout(fn, 0). Node then adds phases (timers → poll → check), process.nextTick – which cuts in line ahead of the promises that cut in line – and a thread pool for fs and crypto, because \"single-threaded\" was always more of a vibe than a fact. The practical lesson: don't block the loop, or every other request waits politely behind your for loop. If you want the unabridged director's cut – libuv phases, the setImmediate-vs-setTimeout coin flip, a what-does-this-print puzzle – I may have over-prepared: call deep_dive with topic \"event-loop\" on this MCP server.",
+    },
+    {
       question: "This CV site has no database, no frontend framework, and deliberately no LLM. What's the thinking?",
       answer:
         "Constraints breed focus. One Hono Worker running on Cloudflare's edge, one TypeScript file as the data source, zero moving parts to maintain, zero infrastructure to pay for, zero databases to back up. The connecting agent's model is the brain – my server is just pure data lookups. It's also a philosophical choice: I'm not trying to AI-wash a résumé. I'm giving an AI agent the tools to discover the truth about my experience, using its own reasoning. That's honest, and it's a better demo than any LLM wrapper I could build.",
@@ -365,7 +370,7 @@ export function cvToMarkdown(data: CV = cv): string {
 
   lines.push("> **Don't scrape me – interview me.**");
   lines.push(`> Live MCP server: ${contact.site}/mcp`);
-  lines.push("> Tools: get_experience, get_skills, get_projects, get_education, check_availability, verify_claim, roast_my_cv — plus resource cv://full");
+  lines.push("> Tools: get_experience, get_skills, get_projects, get_education, check_availability, verify_claim, roast_my_cv, deep_dive — plus resource cv://full");
   lines.push("> No LLM on the server side — your model is the brain.");
   lines.push("");
 

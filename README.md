@@ -151,6 +151,7 @@ curl -s http://localhost:8787/ \
 | `check_availability` | — | open-to-work status + contact info |
 | `roast_my_cv` | — | pre-written, self-aware zingers |
 | `verify_claim` | `claim` | keyword-matched evidence with links (or an honest "no evidence") |
+| `deep_dive` | `topic?` | long-form technical explanation (e.g. `event-loop`); no topic lists them |
 
 Plus:
 
