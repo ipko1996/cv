@@ -36,6 +36,8 @@ const STYLE = `
   .bar-label { font-size: .95rem; white-space: nowrap; }
   .bar { height: 1rem; border-radius: .4rem; background: linear-gradient(90deg, #f43f5e, #fb7185); width: var(--w); min-width: 3px; }
   .bar-n { font-variant-numeric: tabular-nums; font-weight: 600; font-size: .95rem; }
+  .mcp { margin: 1.5rem 0 0; padding: .8rem 1rem; border: 1px solid #e5e5e5; border-radius: .5rem; font-size: .95rem; }
+  .mcp strong { font-variant-numeric: tabular-nums; }
   .note { margin-top: 2.5rem; padding: 1rem 1.1rem; border: 1px dashed #16a34a; border-radius: .5rem;
     background: #f0fdf4; color: #14532d; font-size: .9rem; }
   footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #ddd; color: #666; font-size: .85rem; }
@@ -43,10 +45,16 @@ const STYLE = `
     body { color: #e6e6e6; background: #121212; }
     a { color: #7aa2ff; } .lede, .bar-n { color: #ddd; }
     .verdict { background: #1f0d10; border-left-color: #fb7185; }
+    .mcp { border-color: #333; }
     .note { background: #0a1f12; color: #bbf7d0; border-color: #22c55e; }
     footer { border-top-color: #333; color: #999; }
   }
 `;
+
+/** The MCP line under the bars: agents that connected to /mcp (not page loads, so not in the bars). */
+function mcpLine(t: Totals): string {
+  return `<p class="mcp">🔌 <strong>${formatInt(t.mcp)}</strong> MCP ${t.mcp === 1 ? "connection" : "connections"} — AI agents that came to interview me via <a href="/mcp"><code>/mcp</code></a> instead of scraping the page.</p>`;
+}
 
 /** The public /stats page. */
 export function renderStatsPage(t: Totals): string {
@@ -62,15 +70,17 @@ export function renderStatsPage(t: Totals): string {
 </head>
 <body>
 <h1>📊 Who's actually visiting</h1>
-<p class="lede">Every page load gets counted as a human, a crawler, or a bot. All time. That's the whole dataset.</p>
+<p class="lede">Every page load gets counted as a human, a crawler, or a bot, and every AI agent that connects to the MCP server gets counted too. All time. That's the whole dataset.</p>
 
 <p class="verdict">🤖 <strong>${esc(machinesRatio(t))}</strong>${total > 0 ? ` — out of ${formatInt(total)} total visits.` : "."}</p>
 
 ${bars(t)}
 
+${mcpLine(t)}
+
 <div class="note">
-  🔒 <strong>The only thing this site counts.</strong> Three anonymous numbers — humans,
-  crawlers, bots. No IP is stored, no cookie is set, no dates, nothing tied to you. Just
+  🔒 <strong>The only thing this site counts.</strong> Four anonymous numbers — humans,
+  crawlers, bots, MCP connections. No IP is stored, no cookie is set, no dates, nothing tied to you. Just
   <code>+1</code> to a bucket. Machine-readable at <a href="/stats.json">/stats.json</a>.
 </div>
 

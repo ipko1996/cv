@@ -71,20 +71,22 @@ left the browser. Lives in `src/render/surveillance.ts`.
 ### Visitor counter (anonymous, on-theme)
 
 Every `GET /` does a single `+1` to one of three audience buckets (human /
-crawler / bot) in a **Cloudflare D1** table — no IP, no cookie, no dates, no
+crawler / bot), and every MCP connection (an `initialize` on `/mcp`) a `+1` to a
+fourth, `mcp`, in a **Cloudflare D1** table — no IP, no cookie, no dates, no
 per-visitor rows, nothing tied to a person. That aggregate-only design keeps the
 "I don't track you" promise honest and stays GDPR-clean (anonymous counts aren't
 personal data, so no consent banner). The payoff is the human-vs-machine ratio.
 (For anything deeper, the Cloudflare/D1 dashboard is right there.)
 
-- **`GET /stats`** — a small page: the three all-time totals as a bar comparison
-  plus the "machines are winning" verdict (`noindex`).
-- **`GET /stats.json`** — the flat totals `{ human, crawler, bot }`.
+- **`GET /stats`** — a small page: the three page-load totals as a bar comparison
+  plus the "machines are winning" verdict, and the MCP connections under them (`noindex`).
+- **`GET /stats.json`** — the flat totals `{ human, crawler, bot, mcp }`.
 - A one-line counter on the human homepage.
 
 Data layer is `src/lib/stats.ts` (all D1 calls guarded — writes no-op and reads
 return zeros without a binding, so tests and local dev run fine). Schema:
-`migrations/0001_init.sql` (a single `counters` table).
+`migrations/0001_init.sql` (a single `counters` table, one row per bucket: a new
+bucket such as `mcp` needs no migration, its first `+1` inserts the row).
 
 **Setup (one-time, before deploy):**
 

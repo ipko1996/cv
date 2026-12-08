@@ -79,13 +79,14 @@ export function renderPrivacy(): string {
   const mail = `<a href="mailto:${esc(email)}">${esc(email)}</a>`;
   return page(
     "Privacy",
-    "What cv.ipko.hu does with your data: no cookies, no analytics, three anonymous visitor totals.",
+    "What cv.ipko.hu does with your data: no cookies, no analytics, four anonymous totals.",
     PRIVACY_PATH,
     `<h1>Privacy</h1>
 <p class="meta">Last updated: ${LEGAL_UPDATED}</p>
 
 <p>The short version: this site sets no cookies, runs no analytics, and does not store anything about
-you. It keeps three anonymous running totals of page loads, and that is all.</p>
+you. It keeps four anonymous running totals (page loads by humans, crawlers and bots, and MCP
+connections), and that is all.</p>
 
 <h2>Who is responsible</h2>
 <p>${esc(name)}, reachable at ${mail}. For my business and its details, see
@@ -104,7 +105,8 @@ you. It keeps three anonymous running totals of page loads, and that is all.</p>
     humans, search crawlers, other bots. No IP address, cookie, date or anything else about you is
     stored with it. The totals are public at <a href="/stats">/stats</a>.</li>
   <li><strong>The MCP server (<code>/mcp</code>).</strong> AI agents can ask it about my CV. The answers
-    come from fixed CV text, and the questions are not stored. To protect the server from overload,
+    come from fixed CV text, and the questions are not stored. Each new connection adds one to an anonymous
+    total of MCP connections (also on <a href="/stats">/stats</a>), with nothing about the agent or you. To protect the server from overload,
     Cloudflare counts each IP address's requests per minute; I do not keep that count.</li>
   <li><strong>No cookies, no tracking.</strong> The site sets no cookies, stores nothing in your
     browser, and has no analytics or third-party scripts.</li>

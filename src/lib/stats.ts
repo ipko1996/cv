@@ -1,16 +1,33 @@
 // Anonymous, aggregate-only visitor counter.
 //
 // Every GET / does a single +1 to one of three audience buckets (human /
-// crawler / bot) in D1 — no IP, no cookie, no dates, no per-visitor rows,
-// nothing tied to a person. That's the whole dataset. Every function is guarded:
+// crawler / bot) in D1, and every MCP connection (an `initialize` on /mcp) a +1
+// to a fourth, `mcp` — no IP, no cookie, no dates, no per-visitor rows, nothing
+// tied to a person. That's the whole dataset. The `counters` table is one row
+// per bucket, so a new bucket needs no migration: its first +1 inserts the row. Every function is guarded:
 // with no D1 binding (tests / local without a database) writes no-op and reads
 // return zeros, so the app runs fine anywhere.
 
 import type { Audience } from "./negotiate";
 
-export type Totals = { human: number; crawler: number; bot: number };
+/** A counter bucket: one of the page audiences, or `mcp` for MCP connections. */
+export type Bucket = Audience | "mcp";
 
-const ZERO: Totals = { human: 0, crawler: 0, bot: 0 };
+export type Totals = { human: number; crawler: number; bot: number; mcp: number };
+
+const ZERO: Totals = { human: 0, crawler: 0, bot: 0, mcp: 0 };
+const BUCKETS: readonly Bucket[] = ["human", "crawler", "bot", "mcp"];
+
+/**
+ * True if a JSON-RPC message (or batch) on /mcp opens a connection. Every MCP
+ * client starts with `initialize`, so counting these counts connecting agents,
+ * not their individual tool calls.
+ */
+export function isMcpInitialize(msg: unknown): boolean {
+  const isInit = (m: unknown) =>
+    typeof m === "object" && m !== null && (m as { method?: unknown }).method === "initialize";
+  return Array.isArray(msg) ? msg.some(isInit) : isInit(msg);
+}
 
 /** "Machines" = crawlers + bots. Humans are humans. */
 export function machines(t: Totals): number {
@@ -33,17 +50,16 @@ export function formatInt(n: number): string {
 function rowsToTotals(rows: { audience: string; n: number }[]): Totals {
   const t: Totals = { ...ZERO };
   for (const r of rows) {
-    if (r.audience === "human" || r.audience === "crawler" || r.audience === "bot") {
-      t[r.audience] = Number(r.n) || 0;
-    }
+    const bucket = BUCKETS.find((b) => b === r.audience);
+    if (bucket) t[bucket] = Number(r.n) || 0;
   }
   return t;
 }
 
-/** Increment the counter for one visit. No-op without a DB. Never throws. */
+/** Increment one bucket's counter. No-op without a DB. Never throws. */
 export async function recordHit(
   db: D1Database | undefined,
-  audience: Audience,
+  audience: Bucket,
 ): Promise<void> {
   if (!db) return;
   try {
@@ -59,7 +75,7 @@ export async function recordHit(
   }
 }
 
-/** All-time totals per audience. Zeros without a DB. */
+/** All-time totals per bucket. Zeros without a DB. */
 export async function readTotals(db: D1Database | undefined): Promise<Totals> {
   if (!db) return { ...ZERO };
   try {

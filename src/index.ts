@@ -14,7 +14,7 @@ import { renderText } from "./render/text";
 import { renderLlmsTxt } from "./render/llms";
 import { renderRobots, renderSitemap } from "./render/seo";
 import { renderGuide } from "./render/guide";
-import { recordHit, readTotals } from "./lib/stats";
+import { recordHit, readTotals, isMcpInitialize } from "./lib/stats";
 import { renderStatsPage } from "./render/stats";
 import { renderPrivacy, renderImprint, PRIVACY_PATH, IMPRINT_PATH } from "./render/legal";
 
@@ -71,6 +71,23 @@ app.use("/mcp", async (c, next) => {
 // carry, and `StreamableHTTPTransport()` with no options is stateless by
 // default (no sessionIdGenerator).
 app.all("/mcp", async (c) => {
+  // Anonymous count of MCP connections: +1 to the `mcp` bucket when a client
+  // opens one (`initialize`). Reads a copy of the body, so the transport still
+  // gets the original; fire-and-forget, and no-ops without a DB.
+  const db = c.env?.DB;
+  if (db && c.req.method === "POST") {
+    const counting = c.req.raw
+      .clone()
+      .json()
+      .then((msg) => (isMcpInitialize(msg) ? recordHit(db, "mcp") : undefined))
+      .catch(() => undefined); // not JSON: the transport answers with an error
+    try {
+      c.executionCtx.waitUntil(counting);
+    } catch {
+      // executionCtx isn't available in some contexts (e.g. tests) — ignore.
+    }
+  }
+
   const server = buildServer();
   const transport = new StreamableHTTPTransport();
   await server.connect(transport);

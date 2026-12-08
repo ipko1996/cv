@@ -130,7 +130,7 @@ describe("visitor stats", () => {
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toContain("application/json");
     const data = await res.json();
-    expect(data).toEqual({ human: 0, crawler: 0, bot: 0 });
+    expect(data).toEqual({ human: 0, crawler: 0, bot: 0, mcp: 0 });
   });
 
   it("shows the counter line on the human homepage", async () => {
