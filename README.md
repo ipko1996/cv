@@ -23,6 +23,13 @@ See [`ROADMAP.md`](./ROADMAP.md) for the full design.
 Still to come: HTML visual polish + `/mcp` connect snippet (Phase 3), deploy +
 custom domain (Phase 4). (`/cv.md` and `/humans.txt` remain deferred.)
 
+## Privacy notice and imprint
+
+`GET /privacy` and `GET /imprint` (English, `src/render/legal.ts`). Every HTML page's footer links them and
+[ipko.hu](https://ipko.hu/), which has the business-side notice. The privacy text describes exactly what the
+code does (no cookies, the anonymous counter, the `/mcp` rate limit by IP, Cloudflare logs): change it when
+the site starts storing or sending anything new.
+
 ## Who sees what on `GET /`
 
 `src/lib/negotiate.ts` classifies each request as `human`, `crawler`, or `bot`
@@ -64,20 +71,22 @@ left the browser. Lives in `src/render/surveillance.ts`.
 ### Visitor counter (anonymous, on-theme)
 
 Every `GET /` does a single `+1` to one of three audience buckets (human /
-crawler / bot) in a **Cloudflare D1** table — no IP, no cookie, no dates, no
+crawler / bot), and every MCP connection (an `initialize` on `/mcp`) a `+1` to a
+fourth, `mcp`, in a **Cloudflare D1** table — no IP, no cookie, no dates, no
 per-visitor rows, nothing tied to a person. That aggregate-only design keeps the
 "I don't track you" promise honest and stays GDPR-clean (anonymous counts aren't
 personal data, so no consent banner). The payoff is the human-vs-machine ratio.
 (For anything deeper, the Cloudflare/D1 dashboard is right there.)
 
-- **`GET /stats`** — a small page: the three all-time totals as a bar comparison
-  plus the "machines are winning" verdict (`noindex`).
-- **`GET /stats.json`** — the flat totals `{ human, crawler, bot }`.
+- **`GET /stats`** — a small page: the three page-load totals as a bar comparison
+  plus the "machines are winning" verdict, and the MCP connections under them (`noindex`).
+- **`GET /stats.json`** — the flat totals `{ human, crawler, bot, mcp }`.
 - A one-line counter on the human homepage.
 
 Data layer is `src/lib/stats.ts` (all D1 calls guarded — writes no-op and reads
 return zeros without a binding, so tests and local dev run fine). Schema:
-`migrations/0001_init.sql` (a single `counters` table).
+`migrations/0001_init.sql` (a single `counters` table, one row per bucket: a new
+bucket such as `mcp` needs no migration, its first `+1` inserts the row).
 
 **Setup (one-time, before deploy):**
 

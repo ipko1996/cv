@@ -246,6 +246,39 @@ describe("/mcp endpoint (integration smoke)", () => {
     expect(body).toContain("cv-ipko");
   });
 
+  it("counts an initialize as one MCP connection, and nothing else", async () => {
+    // A fake D1 that records which bucket each +1 goes to, and an execution
+    // context that collects the fire-and-forget promises so the test can await them.
+    const buckets: unknown[] = [];
+    const db = {
+      prepare: () => ({ bind: (b: unknown) => ({ run: async () => void buckets.push(b) }) }),
+    } as unknown as D1Database;
+    const pending: Promise<unknown>[] = [];
+    const ctx = { waitUntil: (p: Promise<unknown>) => void pending.push(p), passThroughOnException() {}, props: {} };
+    const post = (body: unknown) =>
+      app.request(
+        "/mcp",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
+          body: JSON.stringify(body),
+        },
+        { DB: db },
+        ctx as unknown as ExecutionContext,
+      );
+
+    const init = await post({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "initialize",
+      params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "vitest", version: "1.0.0" } },
+    });
+    expect(await init.text()).toContain("cv-ipko"); // the transport still got the body
+    await post({ jsonrpc: "2.0", id: 2, method: "tools/list" });
+    await Promise.all(pending);
+    expect(buckets).toEqual(["mcp"]);
+  });
+
   it("serves the GET / pointer to /mcp", async () => {
     const res = await app.request("/");
     expect(res.status).toBe(200);
