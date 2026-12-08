@@ -23,6 +23,13 @@ See [`ROADMAP.md`](./ROADMAP.md) for the full design.
 Still to come: HTML visual polish + `/mcp` connect snippet (Phase 3), deploy +
 custom domain (Phase 4). (`/cv.md` and `/humans.txt` remain deferred.)
 
+## Privacy notice and imprint
+
+`GET /privacy` and `GET /imprint` (English, `src/render/legal.ts`). Every HTML page's footer links them and
+[ipko.hu](https://ipko.hu/), which has the business-side notice. The privacy text describes exactly what the
+code does (no cookies, the anonymous counter, the `/mcp` rate limit by IP, Cloudflare logs): change it when
+the site starts storing or sending anything new.
+
 ## Who sees what on `GET /`
 
 `src/lib/negotiate.ts` classifies each request as `human`, `crawler`, or `bot`

@@ -2,6 +2,7 @@
 // Pure all-time counter — humans vs crawlers vs bots (see src/lib/stats.ts).
 
 import { machines, machinesRatio, formatInt, type Totals } from "../lib/stats";
+import { footerLinks } from "./legal";
 
 function esc(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -73,7 +74,7 @@ ${bars(t)}
   <code>+1</code> to a bucket. Machine-readable at <a href="/stats.json">/stats.json</a>.
 </div>
 
-<footer><a href="/">← back to the CV</a> · <a href="/mcp"><code>/mcp</code></a> · <a href="/llms.txt"><code>/llms.txt</code></a></footer>
+<footer><a href="/">← back to the CV</a> · <a href="/mcp"><code>/mcp</code></a> · <a href="/llms.txt"><code>/llms.txt</code></a>${footerLinks()}</footer>
 </body>
 </html>
 `;

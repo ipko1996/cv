@@ -3,6 +3,7 @@
 // and answers common questions in an accordion FAQ.
 
 import { cv } from "../data/cv";
+import { footerLinks } from "./legal";
 
 function esc(s: string): string {
   return s
@@ -180,6 +181,7 @@ ${faq()}
 
 <footer>
   <a class="back-link" href="/">← Back to the CV</a>
+  ${footerLinks()}
 </footer>
 </body>
 </html>

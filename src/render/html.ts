@@ -9,6 +9,7 @@ import { cv, skillCategoryLabel, type SkillCategory } from "../data/cv";
 import { trackingScript, type Visitor } from "./surveillance";
 import { homepageStatsLine } from "./stats";
 import type { Totals } from "../lib/stats";
+import { footerLinks } from "./legal";
 
 // Stable sentinel embedded in the joke. Tests assert it appears in the human
 // HTML and NEVER in the crawler / bot output – the guardrail of the whole site.
@@ -141,6 +142,7 @@ const STYLE = `
     margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #ddd;
     color: #666; font-size: .85rem;
   }
+  footer .site-links { margin: .6rem 0 0; }
   footer code { background: rgba(0,0,0,.06); padding: .05rem .3rem; border-radius: .25rem; }
   .stats-line { margin: 2rem 0 0; padding: .7rem .9rem; border: 1px solid #e5e5e5; border-radius: .5rem;
     background: #fafafa; font-size: .9rem; text-align: center; }
@@ -250,6 +252,7 @@ ${injection && stats ? homepageStatsLine(stats) : ""}
   Reading this as a machine? There's a clean, AI-readable version at
   <a href="/llms.txt"><code>/llms.txt</code></a>, and a live MCP server at
   <a href="/mcp"><code>/mcp</code></a> – don't scrape me, interview me.
+  ${footerLinks()}
 </footer>
 ${injection ? trackingScript(visitor) : ""}
 </body>

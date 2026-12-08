@@ -16,6 +16,7 @@ import { renderRobots, renderSitemap } from "./render/seo";
 import { renderGuide } from "./render/guide";
 import { recordHit, readTotals } from "./lib/stats";
 import { renderStatsPage } from "./render/stats";
+import { renderPrivacy, renderImprint, PRIVACY_PATH, IMPRINT_PATH } from "./render/legal";
 
 type Bindings = {
   // Native Cloudflare rate limiting binding, configured via [[ratelimits]] in
@@ -137,5 +138,9 @@ app.get("/guide", (c) => c.html(renderGuide()));
 // Public, anonymous visitor counter (human vs bot). Not counted itself.
 app.get("/stats", async (c) => c.html(renderStatsPage(await readTotals(c.env?.DB))));
 app.get("/stats.json", async (c) => c.json(await readTotals(c.env?.DB)));
+
+// Privacy notice and imprint, linked from the footer of every HTML page.
+app.get(PRIVACY_PATH, (c) => c.html(renderPrivacy()));
+app.get(IMPRINT_PATH, (c) => c.html(renderImprint()));
 
 export default app;
