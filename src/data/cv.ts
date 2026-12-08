@@ -72,7 +72,7 @@ export type CV = {
 export const cv: CV = {
   contact: {
     name: "Bálint Ipkovich",
-    email: "ipkovich.balint.96@gmail.com",
+    email: "balint@ipko.hu",
     site: "https://cv.ipko.hu",
     github: "https://github.com/ipko1996",
     linkedin: "https://www.linkedin.com/in/balint-ipkovich/",

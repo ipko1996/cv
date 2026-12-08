@@ -1,6 +1,5 @@
 import { describe, it, expect } from "vitest";
 import app from "../src/index";
-import { cv } from "../src/data/cv";
 import { INJECTION_MARKER } from "../src/render/html";
 import { TOAST_TEXT } from "../src/render/surveillance";
 
@@ -21,7 +20,8 @@ describe.each(["/privacy", "/imprint"])("GET %s", (path) => {
     expect(res.headers.get("content-type")).toContain("text/html");
     const body = await res.text();
     expect(body).toContain('<html lang="en">');
-    expect(body).toContain(`mailto:${cv.contact.email}`);
+    expect(body).toContain("mailto:balint@ipko.hu");
+    expect(body).not.toContain("gmail");
     expect(body).toContain(`<link rel="canonical" href="https://cv.ipko.hu${path}">`);
     expect(body.toLowerCase()).not.toContain(INJECTION_MARKER);
     expect(body).not.toContain(TOAST_TEXT);
@@ -65,5 +65,18 @@ describe("footer links on every HTML page", () => {
     expect(footer).toContain('href="https://ipko.hu/"');
     expect(footer).toContain('href="/privacy"');
     expect(footer).toContain('href="/imprint"');
+  });
+});
+
+describe("contact address", () => {
+  it.each([
+    ["human HTML", "/", CHROME],
+    ["crawler HTML", "/", GOOGLEBOT],
+    ["bot text", "/", { "user-agent": "curl/8.7.1" }],
+    ["llms.txt", "/llms.txt", {}],
+  ] as [string, string, Record<string, string>][])("%s shows balint@ipko.hu, never the Gmail address", async (_, path, headers) => {
+    const body = await (await app.request(path, { headers })).text();
+    expect(body).toContain("balint@ipko.hu");
+    expect(body).not.toContain("gmail");
   });
 });

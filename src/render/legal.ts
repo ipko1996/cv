@@ -120,7 +120,7 @@ and never to identify visitors.</p>
 
 <h2>If you email me</h2>
 <p>I use your message and contact details to reply, and I keep the conversation for as long as it is
-relevant. My inbox is hosted by Google (Gmail).</p>
+relevant. My mailbox is hosted by Purelymail (United States).</p>
 
 <h2>Legal basis</h2>
 <p>Legitimate interest (GDPR Article 6(1)(f)): keeping the site running and secure, and answering
